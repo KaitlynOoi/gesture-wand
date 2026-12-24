@@ -1,0 +1,27 @@
+# AI-assisted (Claude).
+menu "Lamp node"
+
+    config LAMP_WIFI_SSID
+        string "Wi-Fi SSID (same hotspot as the wand)"
+        default "iPhone"
+
+    config LAMP_WIFI_PASS
+        string "Wi-Fi password"
+        default ""
+
+    config LAMP_BROKER_URI
+        string "MQTT broker URI (your Mac's IP on the hotspot)"
+        default "mqtt://172.20.10.2:1883"
+
+    config LAMP_LED_RGB
+        bool "LED is an onboard RGB LED (WS2812). Turn OFF for a plain LED"
+        default y
+        help
+            ESP32-S3-DevKitC-1: ON (GPIO 48 on v1.0, 38 on v1.1).
+            Original ESP32 DevKit (ESP-WROOM-32): OFF, plain blue LED on GPIO 2.
+
+    config LAMP_LED_GPIO
+        int "LED GPIO"
+        default 48
+
+endmenu

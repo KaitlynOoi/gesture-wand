@@ -1,0 +1,8 @@
+dependencies:
+  idf: ">=5.2"
+  espressif/led_strip: "^3.0.0"
+  # ESP-IDF v6 moved MQTT out of the core; v5 still has it built in.
+  espressif/mqtt:
+    version: "*"
+    rules:
+      - if: "idf_version >=6.0"
