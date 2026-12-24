@@ -1,0 +1,18 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796503376.391,idle,0.685,circle,0.205,0,none,32.3
+1796503378.467,flick_up,0.295,idle,0.240,0,none,28.4
+1796503380.198,shake,0.490,idle,0.310,1,lamp on,15.9
+1796503384.314,shake,0.580,idle,0.200,1,lamp off,32.0
+1796503388.368,idle,0.680,flick_up,0.110,0,none,32.1
+1796503398.737,idle,0.790,circle,0.105,0,none,31.8
+1796503413.836,idle,0.755,flick_up,0.145,0,none,35.5
+1796503417.495,idle,0.475,circle,0.210,0,none,33.0
+1796503420.333,idle,0.460,circle,0.310,0,none,27.8
+1796503445.274,idle,0.355,swipe_left,0.210,0,none,29.7
+1796503448.278,idle,0.295,swipe_right,0.265,0,none,38.0
+1796503450.379,idle,0.400,flick_up,0.245,0,none,31.0
+1796503463.830,idle,0.640,flick_up,0.135,0,none,105.1
+1796503482.714,swipe_right,0.430,flick_up,0.235,1,next slide,38.1
+1796503488.943,idle,0.765,flick_up,0.075,0,none,26.8
+1796503563.847,idle,0.535,swipe_right,0.175,0,none,35.9
+1796503566.721,swipe_right,0.570,idle,0.180,1,next slide,32.8

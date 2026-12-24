@@ -1,0 +1,10 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796504046.905,idle,0.335,flick_up,0.335,0,none,49.8
+1796504050.557,flick_up,0.465,idle,0.310,1,play / pause,32.2
+1796504060.673,swipe_right,0.660,idle,0.115,1,next slide,34.1
+1796504069.418,swipe_left,0.470,idle,0.195,1,previous slide,30.2
+1796504073.331,circle,0.295,idle,0.280,0,none,27.1
+1796504084.576,idle,0.560,flick_up,0.140,0,none,30.3
+1796504286.683,idle,0.490,flick_up,0.180,0,none,39.2
+1796504288.747,idle,0.655,circle,0.210,0,none,32.1
+1796504291.249,swipe_left,0.625,idle,0.190,1,previous slide,29.3

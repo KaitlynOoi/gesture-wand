@@ -1,0 +1,22 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796504956.029,flick_up,0.625,circle,0.160,1,play / pause,28.4
+1796504960.215,flick_up,0.725,circle,0.100,1,play / pause,18.3
+1796504963.708,swipe_right,0.730,swipe_left,0.155,1,next track,27.9
+1796504969.396,swipe_left,0.665,swipe_right,0.150,1,previous track,28.4
+1796504975.124,swipe_right,0.660,swipe_left,0.180,1,next track,16.7
+1796504977.130,swipe_left,0.590,swipe_right,0.200,1,previous track,17.2
+1796504980.608,shake,0.740,idle,0.095,1,lamp on,16.5
+1796504982.935,shake,0.750,idle,0.085,1,lamp off,18.0
+1796505056.950,flick_up,0.675,idle,0.130,1,play / pause,37.9
+1796505066.938,flick_up,0.610,idle,0.170,1,play / pause,33.0
+1796505071.263,flick_up,0.535,circle,0.220,1,play / pause,33.4
+1796505074.398,flick_up,0.610,circle,0.155,1,play / pause,29.2
+1796505079.067,swipe_right,0.705,swipe_left,0.205,1,next track,32.5
+1796505086.226,swipe_right,0.745,swipe_left,0.155,1,next track,32.1
+1796505090.952,swipe_left,0.675,swipe_right,0.200,1,previous track,31.1
+1796505094.047,swipe_left,0.410,shake,0.260,1,previous track,31.0
+1796505100.611,swipe_left,0.590,swipe_right,0.185,1,previous track,30.3
+1796505105.877,shake,0.610,idle,0.145,1,lamp on,32.4
+1796505108.100,shake,0.630,idle,0.145,1,lamp off,31.9
+1796505110.371,shake,0.650,idle,0.130,1,lamp on,30.6
+1796505113.084,shake,0.620,idle,0.135,1,lamp off,31.6

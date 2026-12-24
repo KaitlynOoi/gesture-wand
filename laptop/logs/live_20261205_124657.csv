@@ -1,0 +1,6 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796503623.323,idle,0.615,flick_up,0.120,0,none,46.5
+1796503629.571,swipe_right,0.440,flick_up,0.200,1,next slide,33.6
+1796503632.753,swipe_left,0.520,swipe_right,0.165,1,previous slide,27.2
+1796503653.105,idle,0.660,flick_up,0.145,0,none,41.2
+1796503713.254,idle,0.780,swipe_right,0.060,0,none,43.3

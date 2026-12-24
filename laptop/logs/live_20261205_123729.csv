@@ -1,0 +1,24 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796503064.756,idle,0.880,circle,0.055,0,none,41.0
+1796503066.701,shake,0.440,idle,0.270,1,lamp on,34.3
+1796503069.311,shake,0.645,idle,0.165,1,lamp off,31.6
+1796503071.987,idle,0.555,flick_up,0.235,0,none,34.7
+1796503074.189,shake,0.710,idle,0.140,1,lamp on,32.0
+1796503080.968,idle,0.605,circle,0.135,0,none,33.2
+1796503082.783,shake,0.555,idle,0.200,1,lamp off,31.7
+1796503084.851,shake,0.530,idle,0.205,1,lamp on,17.3
+1796503086.860,shake,0.300,idle,0.220,0,none,33.6
+1796503090.522,shake,0.420,idle,0.230,1,lamp off,27.5
+1796503092.762,idle,0.315,shake,0.255,0,none,30.6
+1796503095.409,shake,0.550,idle,0.190,1,lamp on,32.9
+1796503116.166,idle,0.540,swipe_right,0.120,0,none,34.3
+1796503147.897,idle,0.415,shake,0.180,0,none,32.7
+1796503153.976,shake,0.690,swipe_right,0.135,1,lamp off,32.0
+1796503157.814,idle,0.780,circle,0.075,0,none,32.5
+1796503168.720,idle,0.620,circle,0.120,0,none,29.4
+1796503172.032,shake,0.745,idle,0.110,1,lamp on,33.0
+1796503178.552,shake,0.680,swipe_right,0.115,1,lamp off,33.6
+1796503181.426,shake,0.720,idle,0.085,1,lamp on,32.7
+1796503188.811,idle,0.650,flick_up,0.165,0,none,32.1
+1796503231.058,idle,0.580,swipe_right,0.140,0,none,35.4
+1796503234.523,swipe_left,0.315,idle,0.180,0,none,32.7

@@ -1,0 +1,73 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796504350.907,idle,0.340,flick_up,0.205,0,none,46.4
+1796504352.729,idle,0.250,flick_up,0.220,0,none,34.4
+1796504355.593,swipe_right,0.375,idle,0.300,1,next slide,32.2
+1796504358.405,swipe_left,0.330,flick_up,0.230,1,previous slide,29.5
+1796504361.341,swipe_right,0.595,idle,0.125,1,next slide,32.1
+1796504363.652,swipe_left,0.410,idle,0.200,1,previous slide,30.1
+1796504365.571,swipe_right,0.350,idle,0.285,1,next slide,28.2
+1796504367.505,swipe_left,0.450,idle,0.170,1,previous slide,33.2
+1796504369.711,swipe_right,0.470,idle,0.190,1,next slide,31.0
+1796504371.992,swipe_left,0.410,idle,0.200,1,previous slide,31.1
+1796504373.856,swipe_right,0.515,idle,0.180,1,next slide,33.0
+1796504378.582,idle,0.790,circle,0.080,0,none,31.1
+1796504380.601,idle,0.430,swipe_right,0.235,0,none,29.2
+1796504386.840,idle,0.555,swipe_right,0.190,0,none,29.8
+1796504390.036,swipe_left,0.425,idle,0.240,1,previous slide,27.9
+1796504392.561,idle,0.665,circle,0.130,0,none,28.6
+1796504410.037,idle,0.400,shake,0.150,0,none,30.8
+1796504412.643,swipe_right,0.760,idle,0.090,1,next slide,32.4
+1796504416.306,idle,0.560,circle,0.160,0,none,30.3
+1796504424.487,idle,0.630,swipe_right,0.115,0,none,17.7
+1796504427.665,flick_up,0.375,idle,0.270,1,play / pause,32.2
+1796504431.173,flick_up,0.420,idle,0.235,1,play / pause,17.3
+1796504440.890,swipe_right,0.440,idle,0.425,1,next slide,31.4
+1796504445.174,swipe_left,0.450,idle,0.200,1,previous slide,34.0
+1796504447.695,swipe_right,0.595,idle,0.135,1,next slide,30.3
+1796504450.036,swipe_left,0.380,idle,0.215,1,previous slide,29.8
+1796504452.228,swipe_right,0.565,idle,0.230,1,next slide,29.8
+1796504453.988,idle,0.610,shake,0.125,0,none,31.0
+1796504456.561,idle,0.375,swipe_right,0.240,0,none,32.1
+1796504458.461,idle,0.680,circle,0.220,0,none,29.9
+1796504461.580,swipe_right,0.305,idle,0.260,1,next slide,51.6
+1796504463.240,idle,0.415,swipe_right,0.205,0,none,31.0
+1796504465.797,idle,0.405,flick_up,0.220,0,none,33.4
+1796504467.639,idle,0.390,shake,0.310,0,none,15.7
+1796504469.546,idle,0.340,swipe_right,0.290,0,none,31.2
+1796504471.385,idle,0.470,swipe_right,0.160,0,none,31.8
+1796504474.263,idle,0.720,swipe_right,0.100,0,none,39.2
+1796504478.655,idle,0.595,circle,0.160,0,none,33.4
+1796504489.217,flick_up,0.430,idle,0.320,1,play / pause,35.3
+1796504492.491,idle,0.505,swipe_right,0.165,0,none,29.6
+1796504494.552,flick_up,0.470,idle,0.245,1,play / pause,29.2
+1796504496.363,swipe_right,0.430,swipe_left,0.180,1,next slide,32.3
+1796504499.532,swipe_right,0.380,idle,0.310,1,next slide,31.8
+1796504513.392,idle,0.375,swipe_right,0.210,0,none,26.7
+1796504516.915,idle,0.410,flick_up,0.180,0,none,46.0
+1796504519.893,swipe_right,0.350,idle,0.325,1,next slide,34.5
+1796504522.683,swipe_right,0.325,idle,0.300,1,next slide,27.8
+1796504525.815,swipe_right,0.330,idle,0.275,1,next slide,29.9
+1796504527.770,idle,0.675,swipe_right,0.140,0,none,34.3
+1796504529.965,idle,0.625,flick_up,0.110,0,none,31.4
+1796504532.382,swipe_right,0.390,idle,0.310,1,next slide,31.9
+1796504536.306,idle,0.550,flick_up,0.240,0,none,29.8
+1796504538.462,shake,0.340,idle,0.265,1,lamp on,30.8
+1796504541.374,swipe_right,0.350,idle,0.330,1,next slide,30.9
+1796504544.603,idle,0.665,swipe_right,0.130,0,none,30.2
+1796504549.081,idle,0.530,flick_up,0.200,0,none,31.9
+1796504589.969,idle,0.790,circle,0.125,0,none,31.4
+1796504594.644,idle,0.470,shake,0.255,0,none,33.3
+1796504597.079,idle,0.450,shake,0.295,0,none,28.5
+1796504621.329,idle,0.775,circle,0.105,0,none,38.2
+1796504642.985,idle,0.695,flick_up,0.140,0,none,29.4
+1796504646.865,idle,0.500,circle,0.155,0,none,28.6
+1796504655.307,idle,0.670,swipe_right,0.145,0,none,32.5
+1796504660.077,idle,0.370,circle,0.325,0,none,29.8
+1796504662.960,idle,0.710,flick_up,0.125,0,none,34.4
+1796504664.787,shake,0.315,idle,0.305,1,lamp off,32.9
+1796504670.524,idle,0.545,circle,0.160,0,none,31.4
+1796504675.353,swipe_right,0.690,swipe_left,0.205,1,next slide,43.4
+1796504678.431,flick_up,0.565,idle,0.220,1,play / pause,34.4
+1796504681.255,swipe_left,0.775,swipe_right,0.135,1,previous slide,31.5
+1796504939.704,idle,0.410,circle,0.175,0,none,37.3
+1796504943.001,swipe_right,0.780,swipe_left,0.140,1,next slide,17.5

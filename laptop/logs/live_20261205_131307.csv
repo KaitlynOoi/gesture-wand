@@ -1,0 +1,14 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796505198.139,idle,0.630,circle,0.110,0,none,43.5
+1796505212.669,swipe_right,0.725,swipe_left,0.170,1,right arrow,47.0
+1796505215.644,swipe_left,0.870,swipe_right,0.095,1,left arrow,31.8
+1796505218.222,flick_up,0.910,circle,0.045,1,up arrow,26.4
+1796505221.184,swipe_left,0.700,shake,0.160,1,left arrow,27.2
+1796505223.149,swipe_right,0.600,shake,0.280,1,right arrow,28.4
+1796505225.399,swipe_left,0.835,swipe_right,0.115,1,left arrow,33.5
+1796505228.673,swipe_right,0.780,swipe_left,0.155,1,right arrow,30.1
+1796505230.754,swipe_left,0.445,idle,0.265,1,left arrow,15.5
+1796505232.921,flick_up,0.680,circle,0.115,1,up arrow,31.9
+1796505235.075,swipe_left,0.860,swipe_right,0.105,1,left arrow,31.3
+1796505237.181,flick_up,0.575,circle,0.170,1,up arrow,32.9
+1796505239.086,idle,0.470,flick_up,0.275,0,none,32.2

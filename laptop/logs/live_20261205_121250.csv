@@ -1,0 +1,52 @@
+time,predicted,confidence,second,second_conf,accepted,action,processing_ms
+1796501594.467,idle,0.745,circle,0.095,0,none,69.1
+1796501596.580,idle,0.700,circle,0.125,0,none,15.7
+1796501602.002,idle,0.595,circle,0.170,0,none,17.8
+1796501605.459,idle,0.645,circle,0.165,0,none,30.0
+1796501611.585,idle,0.580,circle,0.175,0,none,33.9
+1796501614.572,idle,0.560,flick_up,0.190,0,none,31.5
+1796501617.112,swipe_right,0.280,idle,0.240,0,none,32.0
+1796501621.738,swipe_right,0.525,swipe_left,0.290,0,none,32.3
+1796501624.596,circle,0.455,idle,0.210,0,none,32.5
+1796501626.524,swipe_left,0.905,idle,0.040,1,previous slide,31.9
+1796501631.531,idle,0.370,flick_up,0.340,0,none,19.6
+1796501634.301,idle,0.370,flick_up,0.185,0,none,34.3
+1796501636.647,idle,0.430,flick_up,0.160,0,none,32.5
+1796501638.807,flick_up,0.415,idle,0.325,0,none,31.2
+1796501642.265,flick_up,0.425,idle,0.295,0,none,31.7
+1796501645.066,idle,0.455,swipe_left,0.295,0,none,31.5
+1796501647.721,idle,0.540,swipe_right,0.140,0,none,31.0
+1796501649.666,idle,0.520,swipe_left,0.190,0,none,30.7
+1796501651.951,idle,0.480,swipe_left,0.185,0,none,30.1
+1796501653.866,idle,0.300,shake,0.260,0,none,32.6
+1796501655.675,idle,0.390,shake,0.225,0,none,33.2
+1796501658.891,shake,0.780,idle,0.075,1,everything off,30.6
+1796501661.872,swipe_right,0.555,swipe_left,0.260,0,none,30.0
+1796501666.561,swipe_left,0.705,shake,0.120,1,previous slide,33.7
+1796501669.136,idle,0.720,shake,0.115,0,none,30.4
+1796502340.496,idle,0.765,circle,0.090,0,none,41.4
+1796502729.438,shake,0.780,idle,0.075,1,everything off,36.3
+1796502732.049,shake,0.810,swipe_left,0.100,1,everything off,18.3
+1796502738.222,shake,0.815,swipe_right,0.070,1,everything off,30.4
+1796502751.594,shake,0.685,swipe_right,0.090,0,none,28.7
+1796502753.463,shake,0.660,flick_up,0.125,0,none,28.4
+1796502756.785,shake,0.505,idle,0.230,0,none,31.5
+1796502758.482,shake,0.675,idle,0.100,0,none,30.6
+1796502762.297,shake,0.635,idle,0.120,0,none,35.0
+1796502769.444,shake,0.745,flick_up,0.080,1,everything off,15.9
+1796502773.407,shake,0.715,swipe_right,0.090,1,everything off,32.6
+1796502811.251,shake,0.330,idle,0.325,0,none,35.3
+1796502813.927,shake,0.355,flick_up,0.245,0,none,31.2
+1796502816.344,shake,0.595,idle,0.185,0,none,32.3
+1796502818.542,idle,0.585,flick_up,0.125,0,none,33.6
+1796502861.012,idle,0.715,circle,0.100,0,none,42.3
+1796502862.881,shake,0.805,idle,0.085,1,everything off,31.0
+1796502871.361,shake,0.780,idle,0.105,1,everything off,32.2
+1796502875.466,idle,0.565,circle,0.170,0,none,31.4
+1796502990.688,idle,0.380,shake,0.330,0,none,40.5
+1796502992.530,shake,0.710,idle,0.135,1,everything off,31.2
+1796502995.608,shake,0.590,idle,0.175,0,none,32.7
+1796503002.122,idle,0.905,swipe_right,0.035,0,none,29.3
+1796503004.766,shake,0.325,idle,0.325,0,none,33.0
+1796503008.673,shake,0.485,idle,0.195,0,none,32.0
+1796503019.558,idle,0.445,shake,0.190,0,none,18.4
