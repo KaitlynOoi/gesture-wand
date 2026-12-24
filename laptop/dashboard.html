@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--
+  Gesture wand dashboard. One file, no backend: the browser talks MQTT to
+  Mosquitto over WebSockets (port 9001, see mosquitto.conf).
+
+  Run:  cd laptop && python -m http.server 8000
+        open http://localhost:8000/dashboard.html
+
+  Subscribes: wand/gesture (live.py), wand/status (wand), home/status/lamp (lamp)
+  Publishes:  home/cmd/lamp (manual buttons)
+
+  AI-assisted code (Claude).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gesture Wand Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  :root {
+    --bg: #0f1115; --card: #181b22; --line: #2a2f3a; --text: #e8eaf0; --muted: #8a91a2;
+    --blue: #4c8dff; --purple: #a66bff; --green: #3ccf7a; --yellow: #f5c542;
+    --red: #ff5d5d; --gray: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between;
+           padding: 18px 28px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .pills { display: flex; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+          border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gray); }
+  .dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.off { background: var(--red); }
+  main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; padding: 22px 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--muted);
+             text-transform: uppercase; letter-spacing: .06em; }
+  #gesture { font-size: 46px; font-weight: 700; line-height: 1.1; }
+  #action { color: var(--muted); margin-top: 4px; }
+  .conf-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+  .bar { flex: 1; height: 12px; background: #232733; border-radius: 6px; overflow: hidden; position: relative; }
+  .bar > div { height: 100%; width: 0; border-radius: 6px; transition: width .25s, background .25s; }
+  .gate { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: .6; }
+  .probs { display: grid; grid-template-columns: 110px 1fr 46px; gap: 7px 10px;
+           align-items: center; margin-top: 6px; font-size: 13px; }
+  .probs .bar { height: 8px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stat { background: #1e222b; border-radius: 10px; padding: 10px 12px; }
+  .stat .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .lamp { display: flex; align-items: center; gap: 18px; }
+  #lampIcon { width: 64px; height: 64px; border-radius: 50%; background: #2a2f3a;
+              transition: background .3s, box-shadow .3s; }
+  #lampIcon.on { background: #ffe9a6; box-shadow: 0 0 30px #ffd76a; }
+  button { background: #262b36; color: var(--text); border: 1px solid var(--line);
+           padding: 9px 16px; border-radius: 9px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  .btns { display: flex; gap: 8px; margin-top: 8px; }
+  #history { list-style: none; margin: 0; padding: 0; max-height: 270px; overflow-y: auto; font-size: 13px; }
+  #history li { display: grid; grid-template-columns: 96px 1fr 50px 130px; gap: 8px;
+                padding: 6px 0; border-bottom: 1px solid var(--line); }
+  #history li.rej { color: var(--muted); }
+  .tag { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+  .full { grid-column: 1 / -1; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .results img { width: 100%; border-radius: 10px; background: #fff; }
+  pre { margin: 0; white-space: pre-wrap; font-size: 12px; color: var(--muted); max-height: 420px; overflow-y: auto; }
+  .flash { animation: flash .5s; }
+  @keyframes flash { from { background: #2b3550; } to { background: var(--card); } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Gesture Wand</h1>
+    <div class="sub">ESP32-S3 + MPU6050 → MQTT → Random Forest → actions</div>
+  </div>
+  <div class="pills">
+    <div class="pill"><span class="dot" id="brokerDot"></span><span id="brokerTxt">Broker: connecting</span></div>
+    <div class="pill"><span class="dot" id="wandDot"></span><span id="wandTxt">Wand: unknown</span></div>
+    <div class="pill"><span class="dot" id="lampDot"></span><span id="lampTxt">Lamp: unknown</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="lastCard">
+    <h2>Last gesture</h2>
+    <div id="gesture">waiting…</div>
+    <div id="action">Wave the wand</div>
+    <div class="conf-row">
+      <div class="bar"><div id="confBar"></div><span class="gate" id="gateMark" style="left:30%"></span></div>
+      <div id="confTxt" class="num" style="width:46px">–</div>
+    </div>
+    <h2 style="margin-top:20px">Class probabilities</h2>
+    <div class="probs" id="probs"></div>
+  </section>
+
+  <section class="card">
+    <h2>Motion trace (last window, 1.5 s)</h2>
+    <canvas id="trace" height="210"></canvas>
+  </section>
+
+  <section class="card">
+    <h2>Session stats</h2>
+    <div class="stats">
+      <div class="stat"><div class="v" id="sTotal">0</div><div class="k">windows</div></div>
+      <div class="stat"><div class="v" id="sAcc">0</div><div class="k">actions run</div></div>
+      <div class="stat"><div class="v" id="sRej">0</div><div class="k">gated out</div></div>
+      <div class="stat"><div class="v" id="sMs">–</div><div class="k">avg processing ms</div></div>
+    </div>
+    <h2 style="margin-top:20px">Lamp control</h2>
+    <div class="lamp">
+      <div id="lampIcon"></div>
+      <div>
+        <div id="lampState" style="font-size:20px;font-weight:600">Lamp: unknown</div>
+        <div class="btns">
+          <button onclick="lamp('on')">Lamp on</button>
+          <button onclick="lamp('off')">Lamp off</button>
+          <button onclick="lamp('toggle')">Toggle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>History</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <section class="card full">
+    <h2>Model results</h2>
+    <div class="results">
+      <img src="results/confusion_matrix.png" alt="Confusion matrix (run train.py to generate)"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'Run train.py to generate results/confusion_matrix.png',style:'color:var(--muted)'}))">
+      <pre id="resultsTxt">Loading results/results.txt…</pre>
+    </div>
+  </section>
+</main>
+
+<script>
+const BROKER = "ws://" + (location.hostname || "localhost") + ":9001";
+let GATE = 0.30;   // updated from live.py messages
+const LABELS = ["swipe_right", "swipe_left", "flick_up", "shake", "idle"];
+const COLORS = { swipe_right: "var(--blue)", swipe_left: "var(--purple)", flick_up: "var(--green)",
+                 circle: "var(--yellow)", shake: "var(--yellow)", idle: "var(--gray)", unknown: "var(--gray)" };
+const NICE = { swipe_right: "Swipe right", swipe_left: "Swipe left", flick_up: "Flick up",
+               circle: "Circle", shake: "Shake", idle: "Idle", unknown: "Unknown" };
+const $ = id => document.getElementById(id);
+const stats = { total: 0, acc: 0, rej: 0, msSum: 0 };
+
+$("gateMark").style.left = (GATE * 100) + "%";
+$("probs").innerHTML = LABELS.map(l =>
+  `<div>${NICE[l]}</div><div class="bar"><div id="p_${l}" style="background:${COLORS[l]}"></div></div>
+   <div class="num" id="pt_${l}">–</div>`).join("");
+
+fetch("results/results.txt").then(r => r.ok ? r.text() : Promise.reject())
+  .then(t => $("resultsTxt").textContent = t)
+  .catch(() => $("resultsTxt").textContent = "Run train.py to generate results/results.txt");
+
+// ---- trace chart
+const chart = new Chart($("trace"), {
+  type: "line",
+  data: { labels: [], datasets: [
+    { label: "|a| (g)", data: [], borderColor: "#4c8dff", yAxisID: "y", pointRadius: 0, tension: .25 },
+    { label: "|ω| (°/s)", data: [], borderColor: "#f5c542", yAxisID: "y1", pointRadius: 0, tension: .25 },
+  ]},
+  options: {
+    animation: false, responsive: true,
+    plugins: { legend: { labels: { color: "#e8eaf0" } } },
+    scales: {
+      x: { ticks: { color: "#8a91a2", maxTicksLimit: 6 }, grid: { color: "#2a2f3a" },
+           title: { display: true, text: "time (s)", color: "#8a91a2" } },
+      y: { position: "left", ticks: { color: "#4c8dff" }, grid: { color: "#2a2f3a" },
+           title: { display: true, text: "g", color: "#4c8dff" } },
+      y1: { position: "right", ticks: { color: "#f5c542" }, grid: { drawOnChartArea: false },
+            title: { display: true, text: "°/s", color: "#f5c542" } },
+    },
+  },
+});
+
+// ---- MQTT
+const client = mqtt.connect(BROKER);
+client.on("connect", () => {
+  setPill("broker", true, "Broker: connected");
+  client.subscribe(["wand/gesture", "wand/status", "home/status/lamp"]);
+});
+client.on("close", () => setPill("broker", false, "Broker: disconnected"));
+client.on("error", () => setPill("broker", false, "Broker: error (port 9001?)"));
+
+client.on("message", (topic, payload) => {
+  const msg = new TextDecoder().decode(payload);
+  if (topic === "wand/status") {
+    setPill("wand", msg === "online", "Wand: " + msg);
+  } else if (topic === "home/status/lamp") {
+    const on = msg === "on";
+    setPill("lamp", on, "Lamp: " + msg);
+    $("lampIcon").classList.toggle("on", on);
+    $("lampState").textContent = "Lamp: " + (on ? "ON" : "off");
+  } else if (topic === "wand/gesture") {
+    showGesture(JSON.parse(msg));
+  }
+});
+
+function lamp(cmd) { client.publish("home/cmd/lamp", cmd, { qos: 1 }); }
+
+function setPill(which, ok, text) {
+  $(which + "Dot").className = "dot " + (ok ? "on" : "off");
+  $(which + "Txt").textContent = text;
+}
+
+function showGesture(d) {
+  if (d.gate !== undefined && d.gate !== GATE) { GATE = d.gate; $("gateMark").style.left = (GATE * 100) + "%"; }
+  // big label + action
+  $("gesture").textContent = NICE[d.gesture] || d.gesture;
+  $("gesture").style.color = COLORS[d.gesture] || "var(--text)";
+  $("action").textContent = d.accepted
+    ? "→ " + d.action
+    : `Not acted on (best guess: ${NICE[d.predicted]} at ${Math.round(d.confidence * 100)}%)`;
+  $("confBar").style.width = (d.confidence * 100) + "%";
+  $("confBar").style.background = d.accepted ? COLORS[d.predicted] : "var(--gray)";
+  $("confTxt").textContent = Math.round(d.confidence * 100) + "%";
+  const card = $("lastCard"); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+
+  // per-class probabilities
+  for (const l of LABELS) {
+    const p = d.probs[l] ?? 0;
+    $("p_" + l).style.width = (p * 100) + "%";
+    $("pt_" + l).textContent = Math.round(p * 100) + "%";
+  }
+
+  // trace (every 3rd sample at 100 Hz -> 30 ms apart)
+  chart.data.labels = d.trace.a.map((_, i) => (i * 0.03).toFixed(2));
+  chart.data.datasets[0].data = d.trace.a;
+  chart.data.datasets[1].data = d.trace.w;
+  chart.update();
+
+  // stats
+  stats.total++; d.accepted ? stats.acc++ : stats.rej++; stats.msSum += d.processing_ms;
+  $("sTotal").textContent = stats.total; $("sAcc").textContent = stats.acc; $("sRej").textContent = stats.rej;
+  $("sMs").textContent = (stats.msSum / stats.total).toFixed(1);
+
+  // history
+  const li = document.createElement("li");
+  if (!d.accepted) li.className = "rej";
+  const t = new Date(d.time * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  li.innerHTML = `<span>${t}</span>
+    <span><span class="tag" style="background:${COLORS[d.predicted]}"></span>${NICE[d.predicted]}</span>
+    <span class="num">${Math.round(d.confidence * 100)}%</span>
+    <span>${d.accepted ? d.action : "gated out"}</span>`;
+  $("history").prepend(li);
+  while ($("history").children.length > 50) $("history").lastChild.remove();
+}
+</script>
+</body>
+</html>
