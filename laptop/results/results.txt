@@ -1,0 +1,43 @@
+Loaded 480 windows, 80 features each
+  celine: swipe_right 40, swipe_left 40, flick_up 40, circle 40, shake 40, idle 40
+  kaitlyn: swipe_right 40, swipe_left 40, flick_up 40, circle 40, shake 40, idle 40
+
+1) 5-fold cross-validation accuracy: 96.2%
+              precision    recall  f1-score   support
+
+ swipe_right      0.987     0.938     0.962        80
+  swipe_left      0.963     0.963     0.963        80
+    flick_up      1.000     0.988     0.994        80
+      circle      0.927     0.950     0.938        80
+       shake      0.975     0.988     0.981        80
+        idle      0.927     0.950     0.938        80
+
+    accuracy                          0.963       480
+   macro avg      0.963     0.963     0.963       480
+weighted avg      0.963     0.963     0.963       480
+
+   saved results/confusion_matrix.png
+
+2) Cross-person accuracy (train on one person, test on the other):
+   train on kaitlyn -> test on celine: 57.5%
+   train on celine -> test on kaitlyn: 50.0%
+
+3) Calibration: unseen person adds N windows per gesture
+   celine: N=0: 57.5%   N=1: 71.8%   N=3: 93.2%   N=5: 93.8%   N=10: 97.2%
+   kaitlyn: N=0: 50.0%   N=1: 69.2%   N=3: 86.9%   N=5: 91.9%   N=10: 90.6%
+
+4) Processing time per window (features + prediction): 13.2 ms
+
+5) Top 10 features:
+   gz max               0.066
+   |w| e_3-6Hz          0.055
+   gy min               0.047
+   gz min               0.040
+   gz dom_freq          0.038
+   gz e_3-6Hz           0.037
+   |w| zero_cross       0.033
+   gz std               0.033
+   az mean              0.030
+   ay rms               0.030
+
+Saved model.joblib (trained on all data)
