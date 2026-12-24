@@ -1,0 +1,2 @@
+# 1 ms tick so the 10 ms (100 Hz) sampling period is exact
+CONFIG_FREERTOS_HZ=1000
