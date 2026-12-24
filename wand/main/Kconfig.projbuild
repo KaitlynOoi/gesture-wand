@@ -1,0 +1,35 @@
+# AI-assisted (Claude).
+menu "Gesture wand"
+
+    config WAND_IMU_ONLY
+        bool "Test mode: IMU only (no Wi-Fi), print readings over serial"
+        default y
+        help
+            Turn this ON for steps 2-3 (check wiring, see readings).
+            Turn it OFF for steps 5-6 (Wi-Fi + MQTT).
+
+    config WAND_WIFI_SSID
+        string "Wi-Fi SSID (your iPhone hotspot name)"
+        default "iPhone"
+
+    config WAND_WIFI_PASS
+        string "Wi-Fi password"
+        default ""
+
+    config WAND_BROKER_URI
+        string "MQTT broker URI (your Mac's IP on the hotspot)"
+        default "mqtt://172.20.10.2:1883"
+
+    config WAND_LED_GPIO
+        int "Onboard RGB LED GPIO (48 on DevKitC-1 v1.0, 38 on v1.1)"
+        default 48
+
+    config WAND_SDA_GPIO
+        int "I2C SDA GPIO"
+        default 8
+
+    config WAND_SCL_GPIO
+        int "I2C SCL GPIO"
+        default 9
+
+endmenu
